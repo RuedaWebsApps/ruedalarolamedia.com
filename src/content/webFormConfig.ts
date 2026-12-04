@@ -20,8 +20,8 @@ export const FORM_BRAND = {
   accentColor: '#D81684',
   instagram: 'https://www.instagram.com/ruedalarolamedia/',
   instagramHandle: '@ruedalarolamedia',
-  whatsappNumber: '15127740003',
-  whatsappDisplay: '(512) 774-0003',
+  whatsappNumber: '14694286018',
+  whatsappDisplay: '+1 (469) 428-6018',
   submitUrl:
     'https://script.google.com/macros/s/AKfycbwQDv6r1ihDxryKxpLJq5m4GdXXY-xoftvrPV4Z10Jhm8twWbBz8icHRtvcasvzrpSI/exec',
 } as const;

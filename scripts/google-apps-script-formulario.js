@@ -22,7 +22,7 @@
 
 var NOTIFY_EMAILS = 'info@ruedalarolamedia.com'; // <-- Agrega aquí más correos separados por coma si deseas
 var SEND_CLIENT_CONFIRMATION = true; // Envía correo de confirmación al cliente automáticamente
-var WHATSAPP_CONTACT = '(512) 774-0003';
+var WHATSAPP_CONTACT = '+1 (469) 428-6018';
 
 function doPost(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
