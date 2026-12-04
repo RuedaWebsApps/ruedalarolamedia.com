@@ -1,25 +1,33 @@
 User-agent: *
 Allow: /
+Disallow: /formulario-web
 
 User-agent: GPTBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /formulario-web
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /formulario-web
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /formulario-web
 
 Sitemap: https://ruedalarolamedia.com/sitemap.xml

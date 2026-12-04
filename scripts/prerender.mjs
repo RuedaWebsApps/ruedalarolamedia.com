@@ -498,6 +498,21 @@ const routesToPrerender = [
     altEn: `${SITE}/accessibility`,
     altEs: `${SITE}/es/accesibilidad`,
   },
+
+  // === PRIVATE UNLISTED CLIENT BRIEFING FORM (NOINDEX, EXCLUDED FROM SITEMAP) ===
+  {
+    url: '/formulario-web',
+    outPath: 'dist/formulario-web/index.html',
+    lang: 'es',
+    title: 'Rueda La Rola Media | Formulario de Requerimientos Web',
+    description:
+      'Formulario privado para definir los objetivos, secciones y diseño de tu próxima página web con Rueda La Rola Media.',
+    canonical: `${SITE}/formulario-web`,
+    altEn: `${SITE}/formulario-web`,
+    altEs: `${SITE}/formulario-web`,
+    ogImage: `${SITE}/images/formulario/logo-color.webp`,
+    noindex: true,
+  },
 ];
 
 console.log('Prerendering static routes...');
@@ -546,8 +561,16 @@ for (const route of routesToPrerender) {
   let pageHtml = template
     .replace('<!--app-html-->', appHtml)
     .replace(/<html lang="[^"]*"/, `<html lang="${route.lang}"`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
-    .replace(
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(route.title)}</title>`);
+
+  if (route.noindex) {
+    pageHtml = pageHtml.replace(
+      /<meta name="robots" content=".*?" \/>/,
+      `<meta name="robots" content="noindex, nofollow, noarchive" />`
+    );
+  }
+
+  pageHtml = pageHtml.replace(
       /<meta name="description" content=".*?" \/>/,
       [
         `<meta name="description" content="${escapeAttr(route.description)}" />`,
@@ -579,10 +602,11 @@ for (const route of routesToPrerender) {
   console.log(`[OK] Prerendered ${route.url} -> ${route.outPath} (${pageHtml.length} chars)`);
 }
 
-// Generate sitemap.xml across all 46 static routes
+// Generate sitemap.xml across all public indexable static routes
+const publicRoutes = routesToPrerender.filter((r) => !r.noindex);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${routesToPrerender
+${publicRoutes
   .map(
     (r) => `  <url>
     <loc>${r.canonical}</loc>
@@ -604,27 +628,35 @@ console.log('[OK] Generated public/sitemap.xml & dist/sitemap.xml');
 // Generate robots.txt
 const robotsTxt = `User-agent: *
 Allow: /
+Disallow: /formulario-web
 
 User-agent: GPTBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /formulario-web
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /formulario-web
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /formulario-web
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /formulario-web
 
 Sitemap: https://ruedalarolamedia.com/sitemap.xml
 `;

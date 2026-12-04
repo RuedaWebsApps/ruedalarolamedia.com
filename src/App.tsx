@@ -6,6 +6,7 @@ import { BlogPostDetailPage } from './pages/BlogPostDetailPage';
 import { PortfolioDetailPage } from './pages/PortfolioDetailPage';
 import { ServiceLandingPage } from './pages/ServiceLandingPage';
 import { LegalPage } from './pages/LegalPage';
+import { WebFormPage } from './pages/WebFormPage';
 import { CookieBanner } from './components/CookieBanner';
 import { resolveLegalRoute } from './legal/legalDocs';
 
@@ -34,6 +35,11 @@ export const App: React.FC<AppProps> = ({ initialPath }) => {
   }, []);
 
   const cleanPath = path.replace(/\/+$/, '') || '/';
+
+  // 0. Private client web briefing form (unlisted, noindex)
+  if (cleanPath === '/formulario-web') {
+    return <WebFormPage />;
+  }
 
   // 1. Legal routes (/privacy, /terms, /cookies, /accessibility, /es/privacidad, etc.)
   const legalMatch = resolveLegalRoute(cleanPath);
